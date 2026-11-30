@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run your first import | Excel Issue Updater</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="./">Excel Issue Updater</a>
+      <a href="first-use.html">First import</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Run your first import</h1>
+    <ol>
+<li>After Excel Issue Updater is installed on your Jira Cloud site, sign in as a Jira administrator and open <strong>Jira settings → Apps → Excel Issue Updater</strong>. Your app installation needs an active license or valid trial. The app uses your Jira permissions for each request. You need <strong>Browse Projects</strong> to load and preview, <strong>Edit Issues</strong> to save a mapping, and <strong>Edit Issues</strong> and <strong>Schedule Issues</strong> to apply changes. <strong>Due date</strong> must be editable on the target work item.</li>
+<li>In a test project, create or reuse a Jira <strong>Short text</strong> (single-line text) custom field for an external ID unique within the project. In a team-managed project, go to <strong>Space settings → Fields → Add fields → Create field</strong>, then associate it with the target work type in <strong>Space settings → Work types → [work type] → Context fields</strong>. In a company-managed project, use <strong>Jira settings → Work items → Fields → Create field → Text field (single line)</strong>. Set a context for the target project and work type, and add the field to the applicable screens. Confirm you can see and populate the field and edit <strong>Due date</strong> on the test issue. <a href="https://support.atlassian.com/jira-software-cloud/docs/customize-an-issues-fields-in-team-managed-projects/">Team-managed fields</a>, <a href="https://support.atlassian.com/jira-cloud-administration/docs/create-a-new-field/">company-managed fields</a>, <a href="https://support.atlassian.com/jira-cloud-administration/docs/edit-a-custom-fields-options/">field contexts</a>, <a href="https://support.atlassian.com/jira-cloud-administration/docs/edit-a-field/">screens</a>.</li>
+<li>Create one test Task. Give the short text field the value <code>EUTPDS-DENY-20261129-APPLY</code> and set the initial Due date to <code>2027-01-17</code>. The screenshots use the synthetic issue <code>EUTPDS-1</code>. Use the issue key Jira assigns on your site. Download <a href="sample-due-dates.xlsx">sample-due-dates.xlsx</a>. It contains one example row with the same ID and a proposed date of <code>2027-02-05</code>.</li>
+<li>In the app, choose the test project under <strong>Jira project</strong>, enter <code>Supplier Dates Demo</code> under <strong>Source name</strong>, and click <strong>Load source</strong>. Select the workbook in <strong>Excel workbook</strong>. Under <strong>Column mapping</strong>, choose <code>External ID</code> for <strong>Excel external ID column</strong>, your short text field for <strong>Jira external ID field</strong>, and <code>Due date</code> for <strong>Excel column for Jira Due date</strong>. Keep <strong>Save this mapping for the project and source</strong> selected to reuse it next time.</li>
+<li>Click <strong>Preview changes</strong>. Check that the one changed row matches your Task and shows <code>2027-01-17</code> under <strong>Current</strong> and <code>2027-02-05</code> under <strong>Proposed</strong>. Select only that row and click <strong>Apply selected (1)</strong>. Check for <strong>Updated (1)</strong>, then open the Task in Jira and verify <strong>Due date</strong> and its history.</li>
+<li>Reload the app, select the same project, load the same source, and choose the workbook again. The mapping should load. Click <strong>Preview changes</strong> and confirm the row shows <strong>Unchanged</strong> and Jira&#x27;s Due date history has no extra entry.</li>
+</ol>
+<p>Use one <code>.xlsx</code> up to 2 MB, with headers in the first row and up to 200 data rows on the chosen worksheet. Keep identifiers as text to preserve leading zeros. Matching uses the exact text, including case and spacing. Use real Excel date-only cells or <code>YYYY-MM-DD</code> text. Blank dates skip the update. Remove formulas or times from the mapped columns.</p>
+<h2>What you should see</h2>
+<div class="gallery">
+<figure><img src="images/01-column-mapping-crop.png" alt="The External ID and Due date columns mapped to Jira." width="580" height="330" loading="lazy"><figcaption>The External ID and Due date columns mapped to Jira.</figcaption></figure>
+<figure><img src="images/02-due-date-preview-crop.png" alt="The preview compares the current and proposed dates." width="580" height="330" loading="lazy"><figcaption>The preview compares the current and proposed dates.</figcaption></figure>
+<figure><img src="images/03-reimport-unchanged-crop.png" alt="A repeat import shows equal dates and an Unchanged status." width="580" height="330" loading="lazy"><figcaption>A repeat import shows equal dates and an Unchanged status.</figcaption></figure>
+</div>
+  </main>
+  <footer>Published by Pooyan Azad · <a href="mailto:pooyan.azadparvar@gmail.com">pooyan.azadparvar@gmail.com</a></footer>
+</body>
+</html>

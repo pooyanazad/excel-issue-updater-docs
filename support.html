@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support | Excel Issue Updater</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="./">Excel Issue Updater</a>
+      <a href="first-use.html">First import</a>
+      <a href="support.html">Support</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Support</h1>
+    <p>For support from Pooyan Azad, email <a href="mailto:pooyan.azadparvar@gmail.com">pooyan.azadparvar@gmail.com</a>. For setup, see <a href="first-use.html">First import</a>.</p>
+<div class="table-wrap"><table><thead>
+<tr><th>What you see</th><th>What to check</th></tr>
+<div class="table-wrap"><table><thead>
+</thead><tbody>
+<tr><td>The app is not visible or its link returns to Jira</td><td>Sign in as a Jira administrator and open <strong>Jira settings → Apps → Excel Issue Updater</strong>. Ask the site administrator to confirm installation.</td></tr>
+<tr><td>A license or trial is required</td><td>Ask your administrator to confirm the app&#x27;s subscription or trial for this Jira site. Reload the app after any license change.</td></tr>
+<tr><td>Project or field is missing</td><td>Check Browse Projects, field type, field context, and work type configuration. Select a short text custom field. Use the project selector&#x27;s next or previous buttons if present.</td></tr>
+<tr><td>The row is invalid, unmatched, or ambiguous</td><td>Check exact spelling, case, spaces, leading zeros, and duplicate IDs in the worksheet and visible Jira issues. Use a date-only cell or <code>YYYY-MM-DD</code> text. Blank dates skip updates.</td></tr>
+<tr><td>The app cannot preview the project</td><td>Verify the workbook is one XLSX up to 2 MB and the selected worksheet has at most 200 data rows and 128 columns. Exact matching supports a maximum of 1,000 issues visible to you in the selected project.</td></tr>
+<tr><td>Apply reports a permission or field error</td><td>Check Browse Projects, Edit Issues, and Schedule Issues for the project. Confirm you can edit Due date on that issue in Jira.</td></tr>
+<tr><td>A row is stale or the preview expired</td><td>Run preview again and review Jira&#x27;s current date before applying. Previews expire after 30 minutes.</td></tr>
+<tr><td>A row failed or the outcome is unconfirmed</td><td>Open the Jira issue and check Due date and its history. Retry remaining rows while the preview is valid, or preview again. A date that already matches requires no new update.</td></tr>
+</tbody></table></div>
+<p>For a support request, include the step, exact error text, approximate time and time zone, browser, app version if known, file size, and row count. Tell support whether the same behavior occurs with the sample workbook. Use synthetic IDs and redact issue details, site identifiers, emails and other personal data from attachments. Share no passwords, tokens or original workbooks.</p>
+  </main>
+  <footer>Published by Pooyan Azad · <a href="mailto:pooyan.azadparvar@gmail.com">pooyan.azadparvar@gmail.com</a></footer>
+</body>
+</html>
